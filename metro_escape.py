@@ -539,7 +539,8 @@ def find_plan(metro: MetroInput, graph: Graph) -> Plan | None:
     """Return the fastest collision-free plan, or None if no plan exists (see docs/design.md, sections 2-3).
 
     Dijkstra as taught in class. Each node is where both travelers are (see search_node), each edge is a leg
-    weighted by its minutes, and a node's distance is the minute both travelers reach it.
+    weighted by its minutes, and a node's distance is the minute both travelers reach it. Between ways that are
+    equally fast, the one with fewer stops wins, so nobody rides in circles when waiting at the origin does the same.
     """
     mission = metro.mission
     if mission.pierre_origin == mission.amelie_origin:
@@ -548,6 +549,7 @@ def find_plan(metro: MetroInput, graph: Graph) -> Plan | None:
     horizon = last_modifier_minute(metro.modifiers)
     start = search_node(Waiting(mission.pierre_origin), Waiting(mission.amelie_origin), 0, horizon)
     distance = {start: 0}          # node -> smallest known distance (minutes)
+    stop_count = {start: 0}        # node -> stops both travelers make on that way; breaks ties between equal distances
     predecessor = {start: None}    # node -> (previous node, Pierre's stops, Amélie's stops) of the best leg into it
     visited = set()
     # Distances are whole minutes, so the nodes found but not visited yet are grouped by distance. The unvisited
@@ -560,7 +562,7 @@ def find_plan(metro: MetroInput, graph: Graph) -> Plan | None:
         # Every node visited here has distance[node] == minute; a minute with no nodes gives an empty list.
         for node in unvisited_by_minute.pop(minute, []):
             if node in visited:
-                continue   # an outdated entry: a shorter way was found later, so the node was already visited
+                continue   # an outdated entry: a better way was found later, so the node was already visited
             visited.add(node)
             pierre, amelie, _ = node
             if isinstance(pierre, Arrived):   # the rules only let both arrive together
@@ -568,11 +570,16 @@ def find_plan(metro: MetroInput, graph: Graph) -> Plan | None:
 
             for leg in joint_legs(pierre, amelie, distance[node], metro, graph):
                 new_distance = distance[node] + leg.minutes
+                new_stop_count = stop_count[node] + len(leg.pierre_stops) + len(leg.amelie_stops)
                 neighbor = search_node(leg.pierre, leg.amelie, new_distance, horizon)
                 if neighbor in visited:
                     continue
-                if neighbor not in distance or new_distance < distance[neighbor]:
+                is_better = neighbor not in distance or (
+                    (new_distance, new_stop_count) < (distance[neighbor], stop_count[neighbor])
+                )
+                if is_better:
                     distance[neighbor] = new_distance
+                    stop_count[neighbor] = new_stop_count
                     predecessor[neighbor] = (node, leg.pierre_stops, leg.amelie_stops)
                     unvisited_by_minute.setdefault(new_distance, []).append(neighbor)
         minute += 1
