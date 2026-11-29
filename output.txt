@@ -3,24 +3,21 @@ Tiempo Total de la Operación: 33 minutos
 
 [PROGRAMACIÓN DE SALIDAS]
 * Pierre arranca en el minuto: 0
-* Amélie arranca en el minuto: 4 (Debe esperar 4 minutos en su estación de origen)
+* Amélie arranca en el minuto: 3 (Debe esperar 3 minutos en su estación de origen)
 
 [RUTA DE PIERRE (Tiempo total de viaje: 33 min)]
 Minuto 0: Estación 16 (Origen)
 Minuto 12: Estación 2 (Viaje L7)
-Minuto 15: Estación 2 (Termina Transbordo a L4)
-Minuto 23: Estación 5 (Viaje L4)
-Minuto 27: Estación 6 (Viaje L4)
+Minuto 15: Estación 2 (Termina Transbordo a L1)
+Minuto 18: Estación 3 (Viaje L1)
+Minuto 19: Estación 3 (Termina Transbordo a L4)
+Minuto 24: Estación 4 (Viaje L4)
 Minuto 33: Estación 7 (Destino Compuerta D1)
 
-[RUTA DE AMÉLIE (Tiempo total de viaje: 29 min)]
-Minuto 4: Estación 12 (Origen - Inicia Movimiento)
-Minuto 9: Estación 14 (Viaje L9)
-Minuto 13: Estación 13 (Viaje L9)
-Minuto 16: Estación 15 (Viaje L9)
-Minuto 18: Estación 12 (Viaje L9)
-Minuto 23: Estación 14 (Viaje L9)
-Minuto 27: Estación 13 (Viaje L9)
+[RUTA DE AMÉLIE (Tiempo total de viaje: 30 min)]
+Minuto 3: Estación 12 (Origen - Inicia Movimiento)
+Minuto 13: Estación 14 (Viaje L9)
+Minuto 21: Estación 13 (Viaje L9)
 Minuto 33: Estación 8 (Destino Compuerta D2)
 
 Resultado de Sincronización: ÉXITO. Llegada simultánea en el minuto 33.

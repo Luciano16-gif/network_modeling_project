@@ -44,4 +44,5 @@
 # Datos de la Misión: Origen_Pierre | Origen_Amélie | Destino_Búnker_P | Destino_Búnker_A
 16 12 7 8
 # Modificadores (opcional): Tipo | Línea | Minuto_Inicio | Minuto_Fin
-
+SIN_TRANSBORDO L4 10 16
+TIEMPO_DOBLE L9

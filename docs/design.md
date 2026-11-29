@@ -30,6 +30,7 @@ The professor asked for **Dijkstra** (Unit 3). It runs on a state graph generate
 - **Edge (a "leg"):** both travelers make a first move, then keep going while both are inside a tunnel or mid-transfer (those states have only one move). The leg ends as soon as one of them is at a station, waiting at their origin, or at their gate. Every combination of the two travelers' choices is a separate edge. The rules of section 3 are checked minute by minute along the leg, and a leg that breaks one is discarded.
 - **Weight:** the minutes the leg lasts. A node's distance is the minute both travelers reach it.
 - **Dijkstra, as in `class-material/Unidad_3/Dijkstra_Dirigido.xlsx`:** a table of distance, predecessor and visited. Each round visits the unvisited node with the smallest distance and updates its neighbors (`distance[node] + leg minutes`). The first visited node where both have arrived is the optimal plan, and both routes are rebuilt from the predecessors.
+- **Ties:** between ways that take the same minutes, the one with fewer stops wins. Without this, a traveler who has time to spare may ride in a circle instead of waiting at their origin, which is just as fast but looks wrong in the report.
 
 Two practical differences from the spreadsheet, neither of which changes the algorithm:
 
